@@ -18,7 +18,7 @@ Data Generation → Cleaning → Feature Engineering → Model Training
           ↓
      FastAPI for Prediction Endpoint
           ↓
-   Dockerized & CI/CD via GitHub Actions
+   Dockerized & CI/CD via GitHub Actions.
           ↓
    Deployed to EC2 & Served via Public IP
 ```
