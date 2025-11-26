@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ml-healthcare-api
+    env: docker
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: 8000
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
