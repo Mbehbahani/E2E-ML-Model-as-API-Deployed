@@ -1,0 +1,20 @@
+# Quick commands to run on EC2 instance:
+
+# 1. Install AWS CLI (if not already installed)
+sudo apt-get update -y
+sudo apt-get install -y awscli
+
+# 2. Login to ECR using the instance's IAM role
+aws ecr get-login-password --region us-east-1 | sudo docker login --username AWS --password-stdin 780822965578.dkr.ecr.us-east-1.amazonaws.com
+
+# 3. Pull the image
+sudo docker pull 780822965578.dkr.ecr.us-east-1.amazonaws.com/ml-healthcare-api:latest
+
+# 4. Run the container
+sudo docker run -d --name ml-api --restart unless-stopped -p 8000:8000 780822965578.dkr.ecr.us-east-1.amazonaws.com/ml-healthcare-api:latest
+
+# 5. Check if it's running
+sudo docker ps
+
+# 6. Check logs
+sudo docker logs ml-api
